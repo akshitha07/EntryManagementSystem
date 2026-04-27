@@ -1,0 +1,35 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidVisitor(data) {
+      return data.name is string && data.name.size() <= 100 &&
+             data.comingFrom is string && data.comingFrom.size() <= 100 &&
+             data.whomToMeet is string && data.whomToMeet.size() <= 100 &&
+             data.contactNumber is string && data.contactNumber.size() <= 20 &&
+             data.email is string && data.email.size() <= 100 &&
+             data.checkInTime is timestamp &&
+             data.status in ['checked-in', 'checked-out'] &&
+             data.selfie is string && data.selfie.size() <= 1048576;
+    }
+
+    match /visitors/{visitorId} {
+      // Anyone can check in
+      allow create: if isValidVisitor(request.resource.data) && 
+                      request.resource.data.status == 'checked-in' &&
+                      request.resource.data.checkInTime == request.time;
+      
+      // Anyone can check out if they know the ID
+      allow update: if request.resource.data.status == 'checked-out' &&
+                      request.resource.data.checkOutTime == request.time &&
+                      request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'checkOutTime']);
+      
+      // Admin can read all (for now allow read for export, in production this should be restricted)
+      allow read: if true; 
+    }
+  }
+}

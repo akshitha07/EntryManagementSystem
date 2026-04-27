@@ -1,0 +1,6 @@
+{
+  "name": "Bhavna Visitor Management",
+  "description": "Professional visitor log system with badge printing, QR check-out, and administrative Excel exports.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": []
+}

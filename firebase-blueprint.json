@@ -1,0 +1,27 @@
+{
+  "entities": {
+    "Visitor": {
+      "title": "Visitor",
+      "description": "Details of a visitor at the facility.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Full name of the visitor" },
+        "comingFrom": { "type": "string", "description": "Organization or place the visitor is coming from" },
+        "whomToMeet": { "type": "string", "description": "Person the visitor is meeting" },
+        "contactNumber": { "type": "string", "description": "Contact phone number" },
+        "email": { "type": "string", "format": "email", "description": "Email address" },
+        "checkInTime": { "type": "string", "format": "date-time", "description": "Time of entry" },
+        "checkOutTime": { "type": "string", "format": "date-time", "description": "Time of departure" },
+        "status": { "type": "string", "enum": ["checked-in", "checked-out"], "description": "Current status" },
+        "selfie": { "type": "string", "description": "Base64 encoded selfie image" }
+      },
+      "required": ["name", "comingFrom", "whomToMeet", "contactNumber", "email", "checkInTime", "status", "selfie"]
+    }
+  },
+  "firestore": {
+    "/visitors/{visitorId}": {
+      "schema": "Visitor",
+      "description": "Collection of all visitor records."
+    }
+  }
+}

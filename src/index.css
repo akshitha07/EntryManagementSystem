@@ -1,0 +1,14 @@
+@import url('https://fonts.googleapis.com/css2?family=Alata&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Alata", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Alata", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased bg-[#6228d7];
+    overflow-x: hidden;
+  }
+}
